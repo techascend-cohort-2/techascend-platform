@@ -6,7 +6,7 @@ import styles from "./Nav.module.css";
 const links = [
   { href: "/#model", label: "Our approach" },
   { href: "/#about", label: "About" },
-  { href: "/initiatives/global-talent-pitch-2027", label: "2027 initiative" },
+  { href: "/initiatives", label: "Initiatives" },
   { href: "/#tracks", label: "Tracks" },
   { href: "/#partners", label: "Partners" },
 ];
@@ -17,7 +17,7 @@ export default function Nav() {
   return (
     <header className={styles.header}>
       <div className={styles.inner}>
-        <a href="#top" className={styles.brand}>
+        <a href="/" className={styles.brand}>
           <div className={styles.logo}>TA</div>
           <div className={styles.brandName}>TechAscend</div>
         </a>
