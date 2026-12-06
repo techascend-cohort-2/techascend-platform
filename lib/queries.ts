@@ -542,12 +542,20 @@ export async function getAssignableCohort() {
 
 // Public-safe: whichever cohort is currently open for applications (landing
 // page banner + /apply). Returns null when nothing is open right now.
+// Treats an unreachable or unconfigured database as "nothing open" so the
+// public pages still render (and prerender at build time) without one.
 export async function getOpenCohortForApply() {
-  return prisma.cohort.findFirst({
-    where: { applicationsOpen: true },
-    orderBy: [{ startDate: "desc" }, { createdAt: "desc" }],
-    select: { id: true, name: true },
-  });
+  if (!process.env.DATABASE_URL) return null;
+  try {
+    return await prisma.cohort.findFirst({
+      where: { applicationsOpen: true },
+      orderBy: [{ startDate: "desc" }, { createdAt: "desc" }],
+      select: { id: true, name: true },
+    });
+  } catch (error) {
+    console.error("[queries] getOpenCohortForApply failed:", error);
+    return null;
+  }
 }
 
 export async function getWelcomeData(email: string) {
